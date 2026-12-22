@@ -1,6 +1,6 @@
 ---
 name: launch-campaign
-description: Launches ad campaigns through TheOptimizer, always paused first: new campaigns, extra ad sets or ads, launches from a preset or a spreadsheet, and copies between accounts or between Facebook and TikTok. Use when the user wants to create, build, duplicate or bulk launch campaigns or ads.
+description: "Launches ad campaigns through TheOptimizer, always paused first: new campaigns, extra ad sets or ads, launches from a preset or a spreadsheet, and copies between accounts or between Facebook and TikTok. Use when the user wants to create, build, duplicate or bulk launch campaigns or ads."
 ---
 
 # Launch a campaign

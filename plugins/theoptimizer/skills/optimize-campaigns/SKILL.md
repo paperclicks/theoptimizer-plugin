@@ -1,6 +1,6 @@
 ---
 name: optimize-campaigns
-description: Optimizes live ad campaigns in TheOptimizer: finds losers to pause and winners to scale, and changes status, budgets and bids safely. Use when the user wants to cut wasted ad spend, pause campaigns or ad sets, raise or lower budgets or bids, or asks what to change today.
+description: "Optimizes live ad campaigns in TheOptimizer: finds losers to pause and winners to scale, and changes status, budgets and bids safely. Use when the user wants to cut wasted ad spend, pause campaigns or ad sets, raise or lower budgets or bids, or asks what to change today."
 ---
 
 # Optimize campaigns

@@ -1,12 +1,12 @@
 {
   "name": "theoptimizer",
   "owner": { "name": "TheOptimizer", "url": "https://theoptimizer.io" },
-  "description": "TheOptimizer for Claude: ad reports, launches, optimization and rules.",
+  "description": "TheOptimizer for Claude: ad reports, launches, optimization, rules, competitor tracking and creative analysis.",
   "plugins": [
     {
       "name": "theoptimizer",
       "source": "./plugins/theoptimizer",
-      "description": "Report on, launch, optimize and automate your ad campaigns in TheOptimizer.",
+      "description": "Report on, launch, optimize and automate ad campaigns, track competitors and analyze creatives.",
       "category": "marketing"
     }
   ]

@@ -1,6 +1,6 @@
 ---
 name: ad-performance
-description: Reports on ad performance from TheOptimizer: spend, revenue, profit, ROI, winners and losers, trends and period comparisons across Facebook, TikTok, Taboola, Outbrain and trackers. Use when the user asks how their campaigns, ad sets, ads or accounts are doing, what lost or made money, or for a daily or weekly ad report.
+description: "Reports on ad performance from TheOptimizer: spend, revenue, profit, ROI, winners and losers, trends and period comparisons across Facebook, TikTok, Taboola, Outbrain and trackers. Use when the user asks how their campaigns, ad sets, ads or accounts are doing, what lost or made money, or for a daily or weekly ad report."
 ---
 
 # Ad performance

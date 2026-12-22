@@ -1,7 +1,7 @@
 {
   "name": "theoptimizer",
-  "version": "0.1.0",
-  "description": "Report on, launch, optimize and automate your ad campaigns in TheOptimizer, across Facebook, TikTok, Taboola, Outbrain and more.",
+  "version": "0.2.0",
+  "description": "Report on, launch, optimize and automate your ad campaigns, track competitors, find ad inspiration and analyze creatives, with TheOptimizer.",
   "author": {
     "name": "TheOptimizer",
     "url": "https://theoptimizer.io"
@@ -13,7 +13,10 @@
     "tiktok-ads",
     "taboola",
     "reporting",
-    "media-buying"
+    "media-buying",
+    "competitor-ads",
+    "ad-inspiration",
+    "creative-analysis"
   ],
   "privacyPolicyUrl": "https://theoptimizer.io/privacy-policy"
 }

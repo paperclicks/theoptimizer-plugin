@@ -1,6 +1,6 @@
 ---
 name: automation-rules
-description: Creates and manages TheOptimizer automation rules that pause, start or change budgets and bids on a schedule. Use when the user wants something to happen automatically, such as stopping ads that spend without converting, scaling winners, or getting alerts, or asks what their rules did.
+description: "Creates and manages TheOptimizer automation rules that pause, start or change budgets and bids on a schedule. Use when the user wants something to happen automatically, such as stopping ads that spend without converting, scaling winners, or getting alerts, or asks what their rules did."
 ---
 
 # Automation rules
