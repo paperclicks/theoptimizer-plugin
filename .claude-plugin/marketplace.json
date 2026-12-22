@@ -1,0 +1,13 @@
+{
+  "name": "theoptimizer",
+  "owner": { "name": "TheOptimizer", "url": "https://theoptimizer.io" },
+  "description": "TheOptimizer for Claude: ad reports, launches, optimization and rules.",
+  "plugins": [
+    {
+      "name": "theoptimizer",
+      "source": "./plugins/theoptimizer",
+      "description": "Report on, launch, optimize and automate your ad campaigns in TheOptimizer.",
+      "category": "marketing"
+    }
+  ]
+}
