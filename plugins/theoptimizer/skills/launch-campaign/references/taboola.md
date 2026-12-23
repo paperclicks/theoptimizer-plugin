@@ -18,6 +18,7 @@ Fields are Taboola's own snake_case names. Taboola has no ad sets: `ads` (its it
 - Split desktop and mobile into separate campaigns when the user wants different bids: they perform differently.
 - Tracking parameters: `tracking_code` in `properties`.
 - Items: one image, or a video together with an image. `name` is what reports show, `title` is the headline people read.
+- Brand safety (`external_brand_safety`): send the row's label, such as `Adult & Sexual`, not its code name. Rows: `taboola.dictionaries.list` with `kind` external_brand_safety, or the lookup `brand_safety` with `provider`.
 - Refused inside `properties`: `is_active`, `daily_cap`, `spending_limit`, `spending_limit_model`, `name`, `campaign_group_id`.
 
 One launch per ad account runs at a time and the next one waits, so `queued` for some minutes is normal.

@@ -3,12 +3,13 @@
 How to go from "launch this" to a paused campaign the user can switch on. The fields of each platform are in `learn launches/create-campaign-facebook`, `-tiktok`, `-taboola` and `-outbrain`; for any other platform `learn launches/other-platforms`.
 
 ## Ask once
-Collect what is missing in one message, and look the rest up yourself: ad account (`ad_accounts.list`), goal (sales, leads, traffic), countries and devices, daily or lifetime budget, landing page, images or videos, ad texts, and who the ads run as (Facebook page, TikTok identity, brand name). For a conversion goal also the pixel or conversion event, and a target cost if the user has one. Never invent a budget, a target, a page, an id or a claim in an ad.
+Collect what is missing in one message, and look the rest up yourself: ad account (`ad_accounts.list`; it must be `enabled`, a launch into one that is switched off in TheOptimizer is refused), goal (sales, leads, traffic), countries and devices, daily or lifetime budget, landing page, images or videos, ad texts, and who the ads run as (Facebook page, TikTok identity, brand name). For a conversion goal also the pixel or conversion event, and a target cost if the user has one. Never invent a budget, a target, a page, an id or a claim in an ad.
 
 ## Structure
 - One goal per campaign. Test one thing at a time: audiences in separate ad sets, or images in separate ads, not both at once.
 - Start small: 1 to 3 ad sets with 2 to 5 ads each. A daily budget of several times the expected cost per conversion for each ad set leaves room to learn; if the user's budget is smaller, use fewer ad sets.
 - Set the budget on the campaign when the platform should divide it, on the ad sets when the user wants a fixed amount for each. Never on both.
+- One day of any budget may be at most 5,000 USD, or the same in the account's currency (weekly 7 times that; monthly and lifetime 30 times). A higher one is refused before anything is created: the user sets it on the ad platform.
 - Names people can read back in a report: product, country, goal, date, and for ads the angle and version ("Spring US Sales 2027-01", "Discount angle v2"). `key` is your own short label for each item (lowercase letters, digits, `-`, `_`), unique in the launch: results are reported by it.
 - Keep tracking: if the account's other campaigns use URL parameters or a tracking template, copy the same ones. Read a recent campaign when unsure.
 

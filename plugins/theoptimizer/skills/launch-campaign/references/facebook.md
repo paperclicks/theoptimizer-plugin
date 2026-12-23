@@ -18,11 +18,15 @@ Fields are Meta's own snake_case Marketing API names.
 | Sales | OUTCOME_SALES | OFFSITE_CONVERSIONS | `promoted_object`: `{"pixel_id":"<id>","custom_event_type":"PURCHASE"}` |
 | Leads on a website | OUTCOME_LEADS | OFFSITE_CONVERSIONS | `promoted_object`: `{"pixel_id":"<id>","custom_event_type":"LEAD"}` |
 
-- Budget: on the campaign (Meta divides it) or on every ad set, not both. `bid_strategy` goes where the budget is. A lifetime budget needs `end_time` on the ad sets.
+- Budget: on the campaign (Meta divides it) or on every ad set, not both. `bid_strategy` goes where the budget is; COST_CAP and LOWEST_COST_WITH_BID_CAP need `bid_amount` on the ad set. Inside `properties`, `bid_amount` and `spend_cap` are Meta's own whole numbers in cents (500 is 5.00); `budget` is the only money sent as a decimal string. A lifetime budget needs `end_time` on the ad sets.
 - Look up, never guess: pages with `facebook.pages.list`, pixels with `facebook.pixels.list`, interests and places with `facebook.targeting.search`. There are no `launch_lookups` for Facebook.
-- `special_ad_categories`: ask when the product may be credit, housing, employment or politics. EU countries need the advertiser named: `learn facebook/special-ad-categories-and-eu`.
+- `special_ad_categories`: ask when the product may be credit, housing, employment or politics. Such a campaign also needs `special_ad_category_country` (for example `["US"]`) and, on each ad set, `targeting.targeting_automation.advantage_audience`: 0 keeps to your audience, 1 lets Facebook widen it. EU countries need the advertiser named: `learn facebook/special-ad-categories-and-eu`.
 - Media: one image, or a video together with an image (its thumbnail). `platform_id` reuses an image hash or video id of the same account.
 - Creative: `page_id` and `link` are required; also `message`, `headline`, `description`, `display_link`, `url_tags` (tracking parameters), `instagram_user_id`, `call_to_action_type`.
+- One image or video per ad. Carousels and flexible ads: `learn facebook/creative-formats`.
+- `client_reference` is only your own label. It does not stop a second launch: use an Idempotency-Key for that.
 - Refused inside `properties`: `status`, `name`, `daily_budget`, `lifetime_budget`, and the ids the launch fills in itself. Use `start_paused`, `name` and `budget`.
+
+The check before a launch reads names, goals, countries, ages, dates and required fields, but does not ask Facebook about the ads (`level: local`), so read every item of the result.
 
 Common refusals: a page the connected Facebook user cannot advertise for, a pixel that is not shared with the ad account, an ad set goal that does not fit the objective, and a video without a thumbnail.
