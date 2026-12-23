@@ -5,9 +5,7 @@ description: "Optimizes live ad campaigns in TheOptimizer: finds losers to pause
 
 # Optimize campaigns
 
-## Connection
-
-Everything runs through the `theoptimizer` MCP server: `exec` reads, `exec_write` makes routine changes, `exec_high_impact` makes changes that spend, switch on or delete. Each takes one `command`. If the server asks for sign-in, tell the user to run `/mcp`, pick theoptimizer and sign in.
+If the server asks for sign-in, tell the user to run `/mcp`, pick theoptimizer and sign in.
 
 ## Steps
 

@@ -1,19 +1,31 @@
 ---
 name: launch-campaign
-description: "Launches ad campaigns through TheOptimizer, always paused first: new campaigns, extra ad sets or ads, launches from a preset or a spreadsheet, and copies between accounts or between Facebook and TikTok. Use when the user wants to create, build, duplicate or bulk launch campaigns or ads."
+description: "Launches ad campaigns through TheOptimizer on Facebook, TikTok, Taboola and Outbrain, always paused first: new campaigns, extra ad sets or ads, launches from a preset or a spreadsheet, and copies between accounts or between Facebook and TikTok. Has a guide with a full example for each platform, and says what works on Google Ads, MGID, RevContent and others. Use when the user wants to create, build, duplicate or bulk launch campaigns or ads, or when a launch failed."
 ---
 
 # Launch a campaign
 
-## Connection
+If the server asks for sign-in, tell the user to run `/mcp`, pick theoptimizer and sign in.
 
-Everything runs through the `theoptimizer` MCP server: `exec` reads, `exec_write` makes routine changes, `exec_high_impact` makes changes that spend, switch on or delete. Each takes one `command`. If the server asks for sign-in, tell the user to run `/mcp`, pick theoptimizer and sign in.
+## Read first
 
-## Pick the guide
+1. `references/guidelines.md`: what to ask, structure, budgets, media, checks, and what to do when a launch fails.
+2. The platform's guide, for the exact field names and a full example to start from:
 
-| The user wants | Read first |
+| Platform | Guide |
 |---|---|
-| A new campaign | `learn launches/create-campaign` |
+| Facebook, Instagram | `references/facebook.md` |
+| TikTok | `references/tiktok.md` |
+| Taboola | `references/taboola.md` |
+| Outbrain | `references/outbrain.md` |
+| Google Ads, MGID, RevContent, MediaGo and others | `references/other-platforms.md` (what works there instead) |
+
+The server has the same guides, always up to date: `learn launches/create-campaign-outbrain` and so on. If the two differ, follow the server.
+
+Other kinds of launch:
+
+| The user wants | Read |
+|---|---|
 | More ad sets or ads in an existing campaign | `learn launches/create-ad-set` or `learn launches/create-ads` |
 | A saved setup again | `learn launches/launch-from-preset` |
 | Many campaigns from a CSV or Excel file (Taboola, Outbrain) | `learn launches/bulk-sheet` |
@@ -23,8 +35,9 @@ Everything runs through the `theoptimizer` MCP server: `exec` reads, `exec_write
 
 ## Steps
 
-1. Collect what is missing in one message: ad account, objective, countries, daily budget, landing page, image or video, ad text, and the page or identity to publish as. Look up accounts (`ad_accounts.list` takes `source` and `query`), pages and pixels yourself.
-2. Validate with `call --dry-run launches.create`, fix what it reports, and show the user a summary.
-3. After their yes, create it. It is created paused. Leave `start_paused` alone.
-4. Wait for the operation and check every item. A launch can partly succeed: say which ads failed and why.
-5. Switching it on is a separate step with its own yes.
+1. Collect what is missing in one message: ad account, goal, countries, budget, landing page, image or video, ad text, and the page or identity to publish as. Look up accounts (`ad_accounts.list` takes `source` and `query`), pages, pixels and conversions yourself.
+2. Copy the platform's example, fill it in, and check it with `call --dry-run launches.create`. Fix everything it reports, then show the user a summary.
+3. After their yes, create it with the `exec_high_impact` tool (every launch needs it). It is created paused. Leave `start_paused` alone.
+4. Wait for the operation and check every item. A launch can partly succeed: say which ads failed and why, in the platform's own words.
+5. If it failed, do not send it again unchanged. Fix the named field, check again, and ask before relaunching.
+6. Switching it on is a separate step with its own yes.
