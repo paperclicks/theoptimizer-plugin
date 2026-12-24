@@ -16,6 +16,10 @@ Collect what is missing in one message, and look the rest up yourself: ad accoun
 ## Media
 Launches take public https links that open the file itself, not a page or a shared-folder link. A file on the user's computer: `learn files/upload-from-computer`, then use its `url`. An image made in the chat has to be uploaded the same way.
 
+## Which id
+- `id` (32 letters and digits, in reports, `entities.search` and `actions.run`) is TheOptimizer's own. `platform_id` is the ad platform's: launch specs and operations named after a platform (`taboola.campaigns.get`) take that one.
+- Find both by name: `call entities.search {"query": "<part of the name>", "ad_accounts": ["<ad account id>"]}`. By id: `call entities.get {"level": "campaign", "id": "<id>"}`.
+
 ## Check, then create
 1. `call --dry-run launches.create {...}` (exec_write), or `launches.validate`. `valid: false` lists every wrong field with its path: fix them all, then check again. `level: local` means the platform itself has not been asked yet, so it can still refuse something.
 2. Show the user a short summary: account, name, goal, countries, budget with its currency, landing page, the ads. Ask for a yes.
