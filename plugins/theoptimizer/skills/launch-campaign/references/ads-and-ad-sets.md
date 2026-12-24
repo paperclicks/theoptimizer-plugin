@@ -34,7 +34,7 @@ Taboola:
 {"type":"create_ads","source":"taboola","account":"<ad account id>","spec":{"campaign_id":"<campaign id>","ads":[
  {"key":"tips2","name":"Tips v2","title":"Ten ideas for spring","description":"Easy to start today","url":"https://shop.example.com/spring","cta_type":"LEARN_MORE","media":[{"kind":"image","url":"https://cdn.example.com/tips2.jpg"}]}]}}
 ```
-Outbrain (`section_name` is required here):
+Outbrain (`section_name` is required here; for a video ad in a Clip campaign add `"video":{"url":"<link to the .mp4>"}` and keep a still as `image`):
 ```json
 {"type":"create_ads","source":"outbrain","account":"<ad account id>","spec":{"campaign_id":"<campaign id>","ads":[
  {"key":"a2","headline":"Ten ideas for spring","url":"https://shop.example.com/spring","image":{"url":"https://cdn.example.com/tips2.jpg"},"section_name":"Example Shop"}]}}
