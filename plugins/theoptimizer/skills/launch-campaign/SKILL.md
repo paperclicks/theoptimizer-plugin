@@ -1,6 +1,6 @@
 ---
 name: launch-campaign
-description: "Launches ad campaigns through TheOptimizer on Facebook, TikTok, Taboola and Outbrain, always paused first: new campaigns, extra ad sets or ads, launches from a preset or a spreadsheet, and copies between accounts or between Facebook and TikTok. Has a guide with a full example for each platform, and says what works on Google Ads, MGID, RevContent and others. Use when the user wants to create, build, duplicate or bulk launch campaigns or ads, or when a launch failed."
+description: "Launches ad campaigns through TheOptimizer on Facebook, TikTok, Taboola and Outbrain, always paused first: new campaigns, new or copied ad sets and ads in an existing campaign, launches from a preset or a spreadsheet, and copies between accounts or between Facebook and TikTok. Has a guide with a full example for each platform, and says what works on Google Ads, MGID, RevContent and others. Use when the user wants to create, build, duplicate or bulk launch campaigns or ads, or when a launch failed."
 ---
 
 # Launch a campaign
@@ -26,10 +26,10 @@ Other kinds of launch:
 
 | The user wants | Read |
 |---|---|
-| More ad sets or ads in an existing campaign | `learn launches/create-ad-set` or `learn launches/create-ads` |
+| New ads or ad sets in an existing campaign, or a copy of an ad or ad set | `references/ads-and-ad-sets.md` (full examples) |
 | A saved setup again | `learn launches/launch-from-preset` |
 | Many campaigns from a CSV or Excel file (Taboola, Outbrain) | `learn launches/bulk-sheet` |
-| A copy of a campaign | `learn launches/duplicate` |
+| A copy of a campaign | the table in `references/ads-and-ad-sets.md` |
 | Facebook to TikTok, or back | `learn tiktok/copy-meta-to-tiktok` or `learn tiktok/copy-tiktok-to-meta` |
 | An image or video from this computer | `learn files/upload-from-computer` |
 
