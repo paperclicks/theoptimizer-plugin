@@ -1,6 +1,6 @@
 # Other platforms
 
-New campaigns are launched here on Facebook, TikTok, Taboola and Outbrain. `launches.create` refuses every other platform, so say that early instead of collecting a whole brief first.
+New campaigns are launched here on Facebook, TikTok, Taboola, Outbrain, Google Ads (Search campaigns), Snapchat and NewsBreak. `launches.create` refuses every other platform, so say that early instead of collecting a whole brief first.
 
 What works on the other connected platforms:
 1. `call ad_accounts.list {}` shows the user's accounts and their platform.
@@ -10,7 +10,7 @@ What works on the other connected platforms:
 
 For something new that cannot be copied, write the user a brief they can enter in the platform or in TheOptimizer's Campaign Creator: name, goal, countries, devices, budget, bid, landing page with its tracking parameters, headlines and images.
 
-- **Google Ads:** `search googleads campaigns create`. If it answers operations, this server can build Search and Performance Max campaigns: `learn -s "google ads search campaign"`. If not, write a brief. A brief for Search needs keywords with match types, negative keywords, 3 to 15 headlines of up to 30 characters and 2 to 4 descriptions of up to 90.
+- **Google Ads:** Search campaigns are launched here (`learn launches/create-campaign-googleads`). For Performance Max, Display, Demand Gen, Video, Shopping and App campaigns write a brief: goal, budget, bidding, locations, final URL, headlines of up to 30 characters, descriptions of up to 90, images in landscape and square, a logo, and videos.
 - **MGID, Adskeeper, RevContent, MediaGo and other native platforms:** plan as for Taboola and Outbrain. Several headlines and images for each landing page, desktop and mobile apart, and a pause for sites that spend without converting.
 
 If the user needs launches on one of these platforms, run `feedback <platform>: launch campaigns` once, so the team knows.

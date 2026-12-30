@@ -1,6 +1,6 @@
 # Launch guidelines
 
-How to go from "launch this" to a paused campaign the user can switch on. The fields of each platform are in `learn launches/create-campaign-facebook`, `-tiktok`, `-taboola` and `-outbrain`; for any other platform `learn launches/other-platforms`.
+How to go from "launch this" to a paused campaign the user can switch on. The fields of each platform are in `learn launches/create-campaign-facebook`, `-tiktok`, `-taboola`, `-outbrain`, `-googleads`, `-snapchat` and `-newsbreak`; for any other platform `learn launches/other-platforms`.
 
 ## Ask once
 Collect what is missing in one message, and look the rest up yourself: ad account (`ad_accounts.list`; it must be `enabled`, a launch into one that is switched off in TheOptimizer is refused), goal (sales, leads, traffic), countries and devices, daily or lifetime budget, landing page, images or videos, ad texts, and who the ads run as (Facebook page, TikTok identity, brand name). For a conversion goal also the pixel or conversion event, and a target cost if the user has one. Never invent a budget, a target, a page, an id or a claim in an ad.
@@ -11,7 +11,7 @@ Collect what is missing in one message, and look the rest up yourself: ad accoun
 - Set the budget on the campaign when the platform should divide it, on the ad sets when the user wants a fixed amount for each. Never on both.
 - One day of any budget may be at most 5,000 USD, or the same in the account's currency (weekly 7 times that; monthly and lifetime 30 times). A higher one is refused before anything is created: the user sets it on the ad platform.
 - Names people can read back in a report: product, country, goal, date, and for ads the angle and version ("Spring US Sales 2027-01", "Discount angle v2"). `key` is your own short label for each item (lowercase letters, digits, `-`, `_`), unique in the launch: results are reported by it.
-- Keep tracking: if the account's other campaigns use URL parameters or a tracking template, copy the same ones. Read a recent campaign when unsure.
+- Keep tracking: if the account's other campaigns use URL parameters or a tracking template, copy the same ones. Read a recent campaign when unsure. Links may carry the platform's macros (`{{campaign.id}}`, `{campaignid}`, `__CAMPAIGN_ID__`): write them as that platform does.
 
 ## Media
 Launches take public https links that open the file itself, not a page or a shared-folder link. A file on the user's computer: `learn files/upload-from-computer`, then use its `url`. An image made in the chat has to be uploaded the same way.
@@ -30,6 +30,7 @@ Launches take public https links that open the file itself, not a page or a shar
 - Read the message of the failed item first; it is the platform's own reason. Then tell the user what was created, what was not, and why.
 - Do not send the same launch again: it fails again, and may create a second copy of what already exists. Fix the named field, check with a dry run, and ask before relaunching.
 - `failed` does not mean nothing exists: an item with a `platform_id` is on the platform. Add only what is missing with `launches/create-ads` or `launches/create-ad-set`, or remove the leftover after the user's yes.
+- To remove a whole launch on Google Ads, Snapchat or NewsBreak: `call launches.undo {"id":"lch_..."}` with the exec_high_impact tool, after a dry run and the user's yes. It deletes the campaign that launch created, for good, and only while it is paused. It refuses a launch that added to an existing campaign.
 - On Outbrain the budget is made before the campaign, so a campaign Outbrain refused leaves an unused budget there. It spends nothing.
 - `action_required`: those items may be live. Pause every id in `pause_ids` before anything else and tell the user.
 - `conflict` with `outcome_unknown: true`: the launch may have started. Look with `launches.list` before trying again.

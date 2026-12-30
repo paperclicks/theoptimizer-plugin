@@ -1,6 +1,6 @@
 # Add or copy ads and ad sets
 
-Taboola and Outbrain have no ad sets: their ads sit directly in the campaign. TikTok calls ad sets ad groups.
+Taboola and Outbrain have no ad sets: their ads sit directly in the campaign. TikTok and Google Ads call ad sets ad groups, Snapchat calls them ad squads.
 
 | The user wants | Facebook | TikTok | Taboola | Outbrain |
 |---|---|---|---|---|
@@ -10,7 +10,9 @@ Taboola and Outbrain have no ad sets: their ads sit directly in the campaign. Ti
 | Copy an ad set | `facebook.ad_sets.duplicate` | build it again, then copy its ads | no ad sets | no ad sets |
 | Copy a campaign | `facebook.campaigns.duplicate` | `tiktok.campaigns.duplicate` | `launches.create`, type `duplicate` | `actions.run` `cloneCampaign` with `"enabled":false` |
 
-Everything in this table comes out switched off. Check each call with `--dry-run`, show the user, then run it. Switching on is a separate step with its own yes.
+Google Ads (Search campaigns), Snapchat and NewsBreak: `launches.create` with type `create_ads` or `create_ad_set`, as on Facebook. To copy an ad or ad set there, read it and add it again as a new one. Copying a campaign: `learn launches/other-platforms`.
+
+Everything above comes out switched off. Check each call with `--dry-run`, show the user, then run it. Switching on is a separate step with its own yes.
 
 First find the campaign, ad set or ad: `call entities.search {"query":"<name>"}`. Use the `platform_id` it answers. More than one match: ask which one.
 
@@ -39,6 +41,23 @@ Outbrain (`section_name` is required here; for a video ad in a Clip campaign add
 {"type":"create_ads","source":"outbrain","account":"<ad account id>","spec":{"campaign_id":"<campaign id>","ads":[
  {"key":"a2","headline":"Ten ideas for spring","url":"https://shop.example.com/spring","image":{"url":"https://cdn.example.com/tips2.jpg"},"section_name":"Example Shop"}]}}
 ```
+Google Ads (a responsive search ad in an ad group of a Search campaign):
+```json
+{"type":"create_ads","source":"googleads","account":"<ad account id>","spec":{"campaign_id":"<campaign id>","ad_set_id":"<ad set id>","ads":[
+ {"key":"rsa2","name":"Search ad v2","headlines":["Running Shoes for Spring","Light and Fast","Free Returns"],"descriptions":["Find a pair that fits your stride.","Order today and return for free."],"landing_page_url":"https://shop.example.com/spring"}]}}
+```
+Snapchat:
+```json
+{"type":"create_ads","source":"snapchat","account":"<ad account id>","spec":{"campaign_id":"<campaign id>","ad_set_id":"<ad set id>","ads":[
+ {"key":"clip2","name":"Clip v2","media":[{"kind":"video","url":"https://cdn.example.com/clip2.mp4"}],
+  "creative":{"headline":"Shop the spring range","brand_name":"Example Shop","landing_page_url":"https://shop.example.com/spring","call_to_action":"SHOP_NOW"}}]}}
+```
+NewsBreak:
+```json
+{"type":"create_ads","source":"newsbreak","account":"<ad account id>","spec":{"campaign_id":"<campaign id>","ad_set_id":"<ad set id>","ads":[
+ {"key":"tips2","name":"Tips v2","media":[{"kind":"image","url":"https://cdn.example.com/tips2.jpg"}],
+  "creative":{"headline":"Ten ideas for spring","description":"Easy to start today","brand_name":"Example Shop","call_to_action":"Learn More","landing_page_url":"https://shop.example.com/spring"}}]}}
+```
 
 ## A new ad set with its ads
 Put `budget` on the ad set only when the campaign has no budget of its own.
@@ -60,6 +79,8 @@ TikTok:
    "creative":{"text":"Our spring range is here","landing_page_url":"https://shop.example.com/spring","call_to_action":"SHOP_NOW"}}]}]}}
 ```
 The goal and billing must fit the campaign's objective: read another ad set of the campaign and use the same ones.
+
+Google Ads, Snapchat and NewsBreak: `"spec":{"campaign_id":"<campaign id>","ad_sets":[...]}` with the ad sets written as in the platform's campaign guide (`learn launches/create-campaign-googleads`, `-snapchat`, `-newsbreak`). On Google Ads leave `budget` out: it is the campaign's. Send `max_cpc` only when the campaign bids MANUAL_CPC.
 
 ## Copies
 - **Facebook ad**, into its own ad set: `call --dry-run facebook.ads.duplicate {"account":"<ad account id>","id":"<ad id>","rename_suffix":" - copy"}`
