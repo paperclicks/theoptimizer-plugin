@@ -1,6 +1,6 @@
 # Add or copy ads and ad sets
 
-Taboola and Outbrain have no ad sets: their ads sit directly in the campaign. TikTok and Google Ads call ad sets ad groups, Snapchat calls them ad squads.
+Taboola, Outbrain, MGID and Adskeeper have no ad sets: their ads sit directly in the campaign. TikTok and Google Ads call ad sets ad groups, Snapchat calls them ad squads.
 
 | The user wants | Facebook | TikTok | Taboola | Outbrain |
 |---|---|---|---|---|
@@ -10,7 +10,7 @@ Taboola and Outbrain have no ad sets: their ads sit directly in the campaign. Ti
 | Copy an ad set | `facebook.ad_sets.duplicate` | build it again, then copy its ads | no ad sets | no ad sets |
 | Copy a campaign | `facebook.campaigns.duplicate` | `tiktok.campaigns.duplicate` | `launches.create`, type `duplicate` | `actions.run` `cloneCampaign` with `"enabled":false` |
 
-Google Ads (Search campaigns), Snapchat and NewsBreak: `launches.create` with type `create_ads` or `create_ad_set`, as on Facebook. To copy an ad or ad set there, read it and add it again as a new one. Copying a campaign: `learn launches/other-platforms`.
+Google Ads (Search campaigns), Snapchat and NewsBreak: `launches.create` with type `create_ads` or `create_ad_set`, as on Facebook. MGID and Adskeeper: `create_ads` only. To copy an ad or ad set on any of these, read it and add it again as a new one. Copying a campaign: `learn launches/other-platforms`.
 
 Everything above comes out switched off. Check each call with `--dry-run`, show the user, then run it. Switching on is a separate step with its own yes.
 
@@ -57,6 +57,11 @@ NewsBreak:
 {"type":"create_ads","source":"newsbreak","account":"<ad account id>","spec":{"campaign_id":"<campaign id>","ad_set_id":"<ad set id>","ads":[
  {"key":"tips2","name":"Tips v2","media":[{"kind":"image","url":"https://cdn.example.com/tips2.jpg"}],
   "creative":{"headline":"Ten ideas for spring","description":"Easy to start today","brand_name":"Example Shop","call_to_action":"Learn More","landing_page_url":"https://shop.example.com/spring"}}]}}
+```
+MGID (on Adskeeper the same with `"source":"adskeeper"`; every ad needs its own price per click):
+```json
+{"type":"create_ads","source":"mgid","account":"<ad account id>","spec":{"campaign_id":"<campaign id>","ads":[
+ {"key":"a2","headline":"Spring shoes, now in blue","url":"https://shop.example.com/blue","image":{"url":"https://cdn.example.com/blue.jpg"},"cpc":{"amount":"0.12"}}]}}
 ```
 
 ## A new ad set with its ads

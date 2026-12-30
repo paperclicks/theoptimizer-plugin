@@ -1,6 +1,6 @@
 ---
 name: launch-campaign
-description: "Launches ad campaigns through TheOptimizer on Facebook, TikTok, Google Ads (Search), Snapchat, Taboola, Outbrain and NewsBreak, always paused first: new campaigns, new or copied ad sets and ads in an existing campaign, launches from a preset or a spreadsheet, and copies between accounts or between Facebook and TikTok. Has a guide with a full example for each platform, and says what works on MGID, RevContent and others. Use when the user wants to create, build, duplicate or bulk launch campaigns or ads, or when a launch failed."
+description: "Launches ad campaigns through TheOptimizer on Facebook, TikTok, Google Ads (Search), Snapchat, Taboola, Outbrain, NewsBreak, MGID and Adskeeper, always paused first: new campaigns, new or copied ad sets and ads in an existing campaign, launches from a preset or a spreadsheet, and copies between accounts or between Facebook and TikTok. Has a guide with a full example for each platform, and says what works on RevContent and others. Use when the user wants to create, build, duplicate or bulk launch campaigns or ads, or when a launch failed."
 ---
 
 # Launch a campaign
@@ -21,7 +21,9 @@ If the server asks for sign-in, tell the user to run `/mcp`, pick theoptimizer a
 | Google Ads (Search) | `references/googleads.md` |
 | Snapchat | `references/snapchat.md` |
 | NewsBreak | `references/newsbreak.md` |
-| MGID, RevContent, MediaGo, other Google Ads types and others | `references/other-platforms.md` (what works there instead) |
+| MGID | `references/mgid.md` |
+| Adskeeper | `references/adskeeper.md` |
+| RevContent, MediaGo, other Google Ads types and others | `references/other-platforms.md` (what works there instead) |
 
 The server has the same guides, always up to date: `learn launches/create-campaign-outbrain` and so on. If the two differ, follow the server.
 

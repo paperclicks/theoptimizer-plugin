@@ -46,7 +46,7 @@ You don't open five ad managers, export a sheet or match up the numbers by hand.
 - "Copy my best Facebook campaign to my other ad account, paused."
 - "Launch these 12 headlines and 4 images on Outbrain, paused."
 
-Launch new campaigns on Facebook, TikTok, Google Ads (Search), Snapchat, Taboola, Outbrain and NewsBreak. Each one is checked before anything is created.
+Launch new campaigns on Facebook, TikTok, Google Ads (Search), Snapchat, Taboola, Outbrain, NewsBreak, MGID and Adskeeper. Each one is checked before anything is created.
 
 ### See what competitors are running
 - "Follow this brand and tell me what they are pushing: <Facebook page link>"
